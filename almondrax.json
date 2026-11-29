@@ -1,1 +1,137 @@
-
+{
+  "remarks": "VESPER WEBMODE",
+  "inbounds": [
+    {
+      "tag": "socks",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls", "quic"],
+        "routeOnly": false
+      }
+    },
+    {
+      "tag": "http",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls", "quic"],
+        "routeOnly": false
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "protocol": "socks",
+      "settings": {
+        "servers": [
+          {
+            "address": "serv.aimhack.shop",
+            "port": 8443,
+            "users": [
+              {
+                "user": "AMHK-F6B2-079C-0DBF",
+                "pass": "AMHK-F6B2-079C-0DBF"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "srv.aimhack.shop"
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "domain": [
+          "full:clientbp.ggpolarbear.com",
+          "full:loginbp.ggpolarbear.com",
+          "full:core-bs.ggpolarbear.com",
+          "full:core-bs.freefiremobile.com",
+          "full:core-tata.freefireind.in",
+          "full:core-gmc.freefiremobile.com",
+          "full:client.ind.freefiremobile.com",
+          "full:client.us.freefiremobile.com",
+          "full:sgnetwork.ggblueshark.com",
+          "full:menetwork.ggblueshark.com",
+          "full:bdnetwork.ggpolarbear.com",
+          "full:100067.connect.garena.com",
+          "full:100067.msdk.garena.com",
+          "full:clientbp.ppmainecoonghj.com",
+          "full:loginbp.ppmainecoonghj.com",
+          "full:ffmconnect.ppmainecoonghj.com",
+          "full:ffmmsdk.ppmainecoonghj.com"
+        ],
+        "outboundTag": "proxy"
+      },
+      {
+        "type": "field",
+        "network": "tcp",
+        "port": "39000-39999",
+        "outboundTag": "proxy"
+      },
+      {
+        "type": "field",
+        "network": "udp",
+        "port": "10000-10999",
+        "outboundTag": "proxy"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "full:event-vodka.freefireind.in",
+          "full:indevent.ggblueshark.com",
+          "full:sgevent.ggblueshark.com",
+          "full:meevent.ggblueshark.com",
+          "full:theevent.ggblueshark.com",
+          "full:sacevent.ggblueshark.com",
+          "full:idevent.ggblueshark.com",
+          "full:bdevent.ggpolarbear.com",
+          "full:gin.freefireind.in",
+          "full:gin.freefiremobile.com",
+          "full:vodka.freefireind.in",
+          "full:dl.cstle.freefiremobile.com",
+          "full:dl.cdn.freefiremobile.com",
+          "full:dl-core.cdn.freefiremobile.com",
+          "full:dl.gmc.freefiremobile.com",
+          "full:dl.aw.freefiremobile.com",
+          "full:dl.dir.freefiremobile.com",
+          "full:dl.bs.freefiremobile.com",
+          "full:dl.ak.freefiremobile.com",
+          "full:dl-sg-production.freefiremobile.com",
+          "full:dl-tata.freefireind.in",
+          "full:dl-bs.gpolarbear.com",
+          "domain:freefiremobile-a.akamaihd.net",
+          "full:client.aimhack.shop"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "network": "tcp,udp",
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}
